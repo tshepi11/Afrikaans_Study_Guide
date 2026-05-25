@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graad 7 Afrikaans — Kwartaal 2 Studiegids</title>
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #fdfcf7;
+    --warm: #f4ead5;
+    --accent: #b8860b;
+    --accent-soft: #e8c876;
+    --green: #2d6a4f;
+    --green-soft: #95d5b2;
+    --red: #c9472b;
+    --red-soft: #e89070;
+    --line: #d4c9a8;
+    --shadow: rgba(26, 26, 46, 0.08);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+  header.cover {
+    background: linear-gradient(135deg, var(--ink) 0%, #3a2e1a 100%);
+    color: var(--paper);
+    padding: 48px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header.cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(232, 200, 118, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(149, 213, 178, 0.12) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  header.cover h1 {
+    font-family: 'Georgia', serif;
+    font-size: 2.4rem;
+    margin: 0 0 8px;
+    letter-spacing: -0.5px;
+    position: relative;
+  }
+  header.cover .sub {
+    font-style: italic;
+    opacity: 0.85;
+    font-size: 1.05rem;
+    position: relative;
+  }
+  header.cover .tag {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 6px 18px;
+    border: 1px solid var(--accent-soft);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    position: relative;
+  }
+
+  nav.toc {
+    background: var(--warm);
+    padding: 24px 20px;
+    border-bottom: 2px solid var(--line);
+  }
+  nav.toc h2 {
+    margin: 0 0 14px;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.toc .toc-group {
+    margin-bottom: 16px;
+  }
+  nav.toc .toc-group-title {
+    font-weight: bold;
+    color: var(--ink);
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 4px;
+  }
+  nav.toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: topic;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  @media (min-width: 600px) {
+    nav.toc ol { grid-template-columns: 1fr 1fr; gap: 4px 24px; }
+  }
+  nav.toc ol li {
+    counter-increment: topic;
+    padding-left: 28px;
+    position: relative;
+  }
+  nav.toc ol li::before {
+    content: counter(topic, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-size: 0.7rem;
+    color: var(--accent);
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+  nav.toc ol li a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--line);
+    transition: color 0.2s;
+    font-size: 0.95rem;
+  }
+  nav.toc ol li a:hover, nav.toc ol li a:active { color: var(--accent); }
+
+  main { max-width: 760px; margin: 0 auto; padding: 24px 20px 80px; }
+
+  section.topic {
+    margin: 48px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  section.topic:first-of-type { border-top: none; margin-top: 24px; }
+
+  .topic-num {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  h2.topic-title {
+    font-size: 1.8rem;
+    margin: 0 0 6px;
+    letter-spacing: -0.3px;
+    color: var(--ink);
+  }
+  .why {
+    font-style: italic;
+    color: #555;
+    margin: 0 0 24px;
+    padding-left: 14px;
+    border-left: 3px solid var(--accent-soft);
+  }
+
+  h3 {
+    margin: 28px 0 10px;
+    font-size: 1.15rem;
+    color: var(--accent);
+    font-family: 'Georgia', serif;
+  }
+
+  p { margin: 12px 0; }
+
+  .key-idea {
+    background: var(--warm);
+    border-left: 4px solid var(--accent);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .key-idea strong { color: var(--accent); display: block; margin-bottom: 4px; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; }
+
+  .example {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 16px 18px;
+    margin: 18px 0;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px var(--shadow);
+  }
+  .example .label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  .example .step {
+    margin: 8px 0;
+    padding-left: 24px;
+    position: relative;
+  }
+  .example .step::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: bold;
+  }
+  .answer {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: var(--green-soft);
+    border-radius: 4px;
+    font-weight: bold;
+    display: inline-block;
+  }
+
+  .remember {
+    background: #fff3e0;
+    border: 1px dashed var(--red);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 14px 0;
+  }
+  .remember::before {
+    content: "💡 ONTHOU";
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--red);
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+
+  table.maths {
+    border-collapse: collapse;
+    margin: 14px 0;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  table.maths th, table.maths td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.maths th {
+    background: var(--warm);
+    color: var(--ink);
+    font-weight: bold;
+  }
+  table.maths tr:nth-child(even) td { background: #fafaf3; }
+
+  ul.clean, ol.clean { padding-left: 22px; }
+  ul.clean li, ol.clean li { margin: 6px 0; }
+
+  .sentence-eg {
+    font-style: italic;
+    background: var(--warm);
+    padding: 8px 14px;
+    border-radius: 4px;
+    margin: 8px 0;
+    display: block;
+  }
+  .sentence-eg .highlight {
+    background: var(--red-soft);
+    color: var(--ink);
+    padding: 0 4px;
+    border-radius: 2px;
+    font-style: normal;
+    font-weight: bold;
+  }
+  .sentence-eg .highlight-blue {
+    background: var(--accent-soft);
+    color: var(--ink);
+    padding: 0 4px;
+    border-radius: 2px;
+    font-style: normal;
+    font-weight: bold;
+  }
+  .sentence-eg .highlight-green {
+    background: var(--green-soft);
+    color: var(--ink);
+    padding: 0 4px;
+    border-radius: 2px;
+    font-style: normal;
+    font-weight: bold;
+  }
+
+  .letter-sample {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 18px 20px;
+    margin: 14px 0;
+    border-radius: 4px;
+    font-family: 'Georgia', serif;
+    box-shadow: 0 1px 4px var(--shadow);
+    white-space: pre-wrap;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  /* Quiz styling */
+  .quiz {
+    background: linear-gradient(180deg, #fff 0%, #fafaf0 100%);
+    border: 2px solid var(--accent-soft);
+    border-radius: 10px;
+    padding: 20px 18px;
+    margin: 32px 0 0;
+    box-shadow: 0 4px 12px var(--shadow);
+  }
+  .quiz-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--accent-soft);
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .quiz-header h3 {
+    margin: 0;
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+  .quiz-header .score {
+    font-size: 0.85rem;
+    color: var(--ink);
+    background: var(--accent-soft);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: bold;
+  }
+  .question {
+    margin: 16px 0;
+    padding: 14px;
+    background: #fff;
+    border-radius: 6px;
+    border: 1px solid #eee;
+  }
+  .question .q-text {
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option {
+    padding: 10px 14px;
+    background: #fafaf3;
+    border: 2px solid #eee;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 1rem;
+    font-family: inherit;
+    text-align: left;
+    color: var(--ink);
+  }
+  .option:hover:not(:disabled) { border-color: var(--accent); background: #fff; }
+  .option.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: bold; }
+  .option.incorrect { background: #f8d7da; border-color: var(--red); color: var(--red); }
+  .option:disabled { cursor: default; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.right { background: var(--green-soft); color: var(--green); }
+  .feedback.wrong { background: #fde2e4; color: var(--red); }
+  .feedback strong { display: block; margin-bottom: 4px; }
+
+  .progress-pill {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 16px var(--shadow);
+    z-index: 100;
+    font-family: inherit;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #888;
+    font-style: italic;
+    border-top: 1px solid var(--line);
+    margin-top: 60px;
+  }
+
+  @media (max-width: 768px) {
+    body { font-size: 16px; }
+    h2.topic-title { font-size: 1.5rem; }
+    .option { padding: 12px 14px; min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="tag">Kwartaal 2 · 2026</div>
+  <h1>Graad 7 Afrikaans</h1>
+  <div class="sub">Taalreëls, Skryfwerk &amp; Begrip · met vasvrae</div>
+</header>
+
+<nav class="toc">
+  <h2>Wat is in hierdie gids</h2>
+
+  <div class="toc-group">
+    <div class="toc-group-title">🧱 Bou-blokke van die taal</div>
+    <ol>
+      <li><a href="#t1">Selfstandige Naamwoorde &amp; Lidwoorde</a></li>
+      <li><a href="#t2">Voornaamwoorde</a></li>
+      <li><a href="#t3">Werkwoorde &amp; Tye (Teenwoordig)</a></li>
+      <li><a href="#t4">Verlede Tyd (HET … GE-)</a></li>
+      <li><a href="#t5">Toekomende Tyd (sal + werkwoord)</a></li>
+      <li><a href="#t6">Bywoorde</a></li>
+      <li><a href="#t7">Trappe van Vergelyking</a></li>
+    </ol>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-title">🎨 Woorde &amp; Betekenis</div>
+    <ol>
+      <li><a href="#t8">Meervoude &amp; Verkleinwoorde</a></li>
+      <li><a href="#t9">Sinonieme &amp; Antonieme</a></li>
+      <li><a href="#t10">Homofone &amp; Homonieme</a></li>
+      <li><a href="#t11">Ontkenning (nie … nie)</a></li>
+      <li><a href="#t12">Direkte &amp; Indirekte Rede</a></li>
+    </ol>
+  </div>
+
+  <div class="toc-group">
+    <div class="toc-group-title">📝 Skryf &amp; Begrip</div>
+    <ol>
+      <li><a href="#t13">Begrip &amp; Opsomming</a></li>
+      <li><a href="#t14">Informele Brief</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+
+
+<!-- ============ TOPIC 1: NOUNS & ARTICLES ============ -->
+<section class="topic" id="t1">
+  <div class="topic-num">Onderwerp 01</div>
+  <h2 class="topic-title">Selfstandige Naamwoorde &amp; Lidwoorde</h2>
+  <p class="why">'n Selfstandige naamwoord (NOUN) is 'n naam vir 'n persoon, plek, ding, of idee. 'n Lidwoord (ARTICLE) is die klein woordjie wat voor 'n naamwoord kom — "die" of "'n". Almal sterk Afrikaans begin hier.</p>
+
+  <h3>Selfstandige Naamwoorde — die basics</h3>
+  <div class="key-idea">
+    <strong>Selfstandige Naamwoord</strong>
+    'n Woord wat 'n persoon, plek, ding, dier of idee benoem.
+  </div>
+  <ul class="clean">
+    <li>Persone: <em>seun, dogter, ma, onderwyser, Tshepiso</em></li>
+    <li>Plekke: <em>Sandton, Suid-Afrika, skool, kombuis</em></li>
+    <li>Dinge: <em>boek, tafel, motor, selfoon</em></li>
+    <li>Diere: <em>hond, kat, leeu, olifant</em></li>
+    <li>Idees: <em>liefde, vryheid, vreugde</em></li>
+  </ul>
+
+  <h3>Lidwoorde — "die" en "'n"</h3>
+  <table class="maths">
+    <tr><th>Lidwoord</th><th>Wanneer om dit te gebruik</th><th>Voorbeelde</th></tr>
+    <tr><td><strong>die</strong> (bepaald)</td><td>As jy van 'n SPESIFIEKE ding praat (the)</td><td>die hond, die boek, die skool</td></tr>
+    <tr><td><strong>'n</strong> (onbepaald)</td><td>Vir enige een van iets (a / an)</td><td>'n hond, 'n boek, 'n skool</td></tr>
+  </table>
+
+  <span class="sentence-eg">
+    <span class="highlight-blue">Die</span> seun gee <span class="highlight-blue">'n</span> boek vir <span class="highlight-blue">die</span> onderwyser.
+  </span>
+
+  <div class="remember">
+    <strong>Skryf "'n" altyd met 'n apostroof.</strong><br>
+    Ja, selfs aan die begin van 'n sin: "<em>'n Hond blaf in die agterplaas.</em>" Die WOORD ná "'n" kry die hoofletter, nie die "'n" self nie.
+  </div>
+
+  <h3>Hoof letters by selfstandige naamwoorde</h3>
+  <ul class="clean">
+    <li><strong>Eiename</strong> (persone, plekke, lande) kry ALTYD 'n hoof letter: <em>Sipho, Johannesburg, Suid-Afrika</em></li>
+    <li><strong>Algemene naamwoorde</strong> kry slegs 'n hoof letter aan die begin van 'n sin: <em>hond, motor, skool</em></li>
+  </ul>
+
+  <div class="quiz" data-quiz="1">
+    <div class="quiz-header">
+      <h3>Vasvra: Selfstandige Naamwoorde &amp; Lidwoorde</h3>
+      <span class="score">0 / 4</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC 2: PRONOUNS ============ -->
+<section class="topic" id="t2">
+  <div class="topic-num">Onderwerp 02</div>
+  <h2 class="topic-title">Voornaamwoorde</h2>
+  <p class="why">'n Voornaamwoord (PRONOUN) vervang 'n naamwoord sodat jy nie heeltyd dieselfde woord hoef te herhaal nie. In plaas van "Tshepiso gaan na Tshepiso se werk", sê ons "Sy gaan na haar werk".</p>
+
+  <h3>Persoonlike Voornaamwoorde</h3>
+  <table class="maths">
+    <tr><th>Persoon</th><th>Onderwerp (subject)</th><th>Voorwerp (object)</th></tr>
+    <tr><td>1ste persoon (ek/ons)</td><td>ek, ons</td><td>my, ons</td></tr>
+    <tr><td>2de persoon (jy/julle)</td><td>jy, julle, u</td><td>jou, julle, u</td></tr>
+    <tr><td>3de persoon (manlik)</td><td>hy</td><td>hom</td></tr>
+    <tr><td>3de persoon (vroulik)</td><td>sy</td><td>haar</td></tr>
+    <tr><td>3de persoon (ding)</td><td>dit</td><td>dit</td></tr>
+    <tr><td>3de persoon (meervoud)</td><td>hulle</td><td>hulle</td></tr>
+  </table>
+
+  <span class="sentence-eg">
+    <span class="highlight-blue">Sy</span> gee die bal vir <span class="highlight">hom</span>.
+  </span>
+  <p>"Sy" is die onderwerp (wie doen die aksie). "Hom" is die voorwerp (wie kry die bal).</p>
+
+  <h3>Besitlike Voornaamwoorde — wie se ding is dit?</h3>
+  <table class="maths">
+    <tr><th>Persoon</th><th>Besitlik (possessive)</th></tr>
+    <tr><td>ek</td><td>my</td></tr>
+    <tr><td>jy</td><td>jou</td></tr>
+    <tr><td>hy</td><td>sy</td></tr>
+    <tr><td>sy (vrou)</td><td>haar</td></tr>
+    <tr><td>ons</td><td>ons / ons s'n</td></tr>
+    <tr><td>julle</td><td>julle / julle s'n</td></tr>
+    <tr><td>hulle</td><td>hul / hulle / hul s'n</td></tr>
+  </table>
+
+  <span class="sentence-eg">
+    Dit is <span class="highlight">my</span> boek, nie <span class="highlight">jou</span> boek nie.
+  </span>
+
+  <div class="remember">
+    <strong>Onthou — "sy" het twee betekenisse!</strong><br>
+    "Sy" = SHE (ek/sy/dit klas — "Sy speel sokker.")<br>
+    "Sy" = HIS (besitlik — "Sy boek is op die tafel.")<br>
+    Die konteks van die sin sê vir jou watter een dit is.
+  </div>
+
+  <h3>Aanwysende Voornaamwoorde</h3>
+  <p>Hierdie woorde "wys" na iets:</p>
+  <ul class="clean">
+    <li><strong>hierdie</strong> = this (naby)</li>
+    <li><strong>daardie / daai</strong> = that (verder)</li>
+    <li><strong>hierdie</strong> almal = these</li>
+    <li><strong>daardie</strong> almal = those</li>
+  </ul>
+
+  <div class="quiz" data-quiz="2">
+    <div class="quiz-header">
+      <h3>Vasvra: Voornaamwoorde</h3>
+      <span class="score">0 / 5</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC 3: VERBS & PRESENT TENSE ============ -->
+<section class="topic" id="t3">
+  <div class="topic-num">Onderwerp 03</div>
+  <h2 class="topic-title">Werkwoorde &amp; Tye (Teenwoordige Tyd)</h2>
+  <p class="why">'n Werkwoord (VERB) is 'n aksie of 'n "wees"-woord. Loop, eet, slaap, is, was. Die TYD (tense) sê vir die leser WANNEER iets gebeur — nou, voorheen, of later.</p>
+
+  <h3>Wat is 'n werkwoord?</h3>
+  <div class="key-idea">
+    <strong>Werkwoord</strong>
+    'n Woord wat 'n AKSIE of 'n TOESTAND van wees aandui.
+  </div>
+  <ul class="clean">
+    <li>Aksies: <em>loop, eet, drink, sing, dans, lag, lees, skryf</em></li>
+    <li>Wees-werkwoorde: <em>is, was, sal wees, het</em></li>
+  </ul>
+
+  <h3>Teenwoordige Tyd — wat NOU gebeur</h3>
+  <p>Goeie nuus: in Afrikaans verander die werkwoord NIE met die persoon nie. Anders as in Engels, waar ons "I run / she runs" sê, sê ons in Afrikaans altyd dieselfde:</p>
+
+  <table class="maths">
+    <tr><th>Persoon</th><th>Voorbeeld met "loop"</th></tr>
+    <tr><td>Ek</td><td>Ek <strong>loop</strong>.</td></tr>
+    <tr><td>Jy</td><td>Jy <strong>loop</strong>.</td></tr>
+    <tr><td>Hy / Sy</td><td>Hy <strong>loop</strong>. / Sy <strong>loop</strong>.</td></tr>
+    <tr><td>Ons</td><td>Ons <strong>loop</strong>.</td></tr>
+    <tr><td>Julle</td><td>Julle <strong>loop</strong>.</td></tr>
+    <tr><td>Hulle</td><td>Hulle <strong>loop</strong>.</td></tr>
+  </table>
+
+  <div class="remember">
+    <strong>Afrikaans is HEERLIK eenvoudig hier!</strong><br>
+    Die werkwoord bly dieselfde, ongeag wie die onderwerp is. Geen "-s" by die einde nie, geen veranderings nie.
+  </div>
+
+  <h3>Die belangrike "is" en "het"</h3>
+  <table class="maths">
+    <tr><th>Werkwoord</th><th>Beteken</th><th>Voorbeeld</th></tr>
+    <tr><td><strong>is</strong></td><td>am / is / are</td><td>Ek <em>is</em> bly. Hy <em>is</em> moeg. Ons <em>is</em> hier.</td></tr>
+    <tr><td><strong>het</strong></td><td>have / has</td><td>Ek <em>het</em> 'n boek. Sy <em>het</em> 'n kat.</td></tr>
+  </table>
+
+  <div class="quiz" data-quiz="3">
+    <div class="quiz-header">
+      <h3>Vasvra: Werkwoorde &amp; Teenwoordige Tyd</h3>
+      <span class="score">0 / 4</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC 4: PAST TENSE ============ -->
+<section class="topic" id="t4">
+  <div class="topic-num">Onderwerp 04</div>
+  <h2 class="topic-title">Verlede Tyd: HET … GE-</h2>
+  <p class="why">Dit is DIE belangrikste reël in Afrikaans om te ken. Om te sê iets het in die verlede gebeur, gebruik ons die formule: <strong>HET + werkwoord met GE- voor</strong>. Een keer geleer, gebruik jy dit elke dag.</p>
+
+  <h3>Die toorformule: HET + GE- + werkwoord</h3>
+  <div class="key-idea">
+    <strong>Die HET … GE- Reël</strong>
+    Om die verlede tyd te maak: skuif "het" agter die onderwerp, en sit "ge-" voor die werkwoord. Die werkwoord skuif na die EINDE van die sin.
+  </div>
+
+  <h3>Stap-vir-stap omskakeling</h3>
+  <div class="example">
+    <div class="label">Werk-voorbeeld</div>
+    <p>Teenwoordig: <em>Ek loop skool toe.</em></p>
+    <div class="step">Voeg "het" by ná die onderwerp ("Ek het").</div>
+    <div class="step">Skuif die werkwoord ("loop") na die einde.</div>
+    <div class="step">Voeg "ge-" voor die werkwoord by ("geloop").</div>
+    <div class="answer">Verlede: Ek het skool toe geloop.</div>
+  </div>
+
+  <h3>Meer voorbeelde</h3>
+  <table class="maths">
+    <tr><th>Teenwoordig</th><th>Verlede</th></tr>
+    <tr><td>Sipho speel sokker.</td><td>Sipho het sokker <strong>gespeel</strong>.</td></tr>
+    <tr><td>Sy eet 'n appel.</td><td>Sy het 'n appel <strong>geëet</strong>.</td></tr>
+    <tr><td>Ons lees 'n boek.</td><td>Ons het 'n boek <strong>gelees</strong>.</td></tr>
+    <tr><td>Hulle dans by die partytjie.</td><td>Hulle het by die partytjie <strong>gedans</strong>.</td></tr>
+    <tr><td>Bongi sing 'n lied.</td><td>Bongi het 'n lied <strong>gesing</strong>.</td></tr>
+    <tr><td>Ek skryf 'n brief.</td><td>Ek het 'n brief <strong>geskryf</strong>.</td></tr>
+  </table>
+
+  <h3>Onreëlmatige werkwoorde — moet net memoriseer</h3>
+  <p>'n Klein groep werkwoorde verander HEELTEMAL in die verlede tyd. Hulle gebruik nie GE- nie:</p>
+  <table class="maths">
+    <tr><th>Teenwoordig</th><th>Verlede</th></tr>
+    <tr><td>is</td><td><strong>was</strong></td></tr>
+    <tr><td>het</td><td><strong>het gehad</strong></td></tr>
+    <tr><td>kan</td><td><strong>kon</strong></td></tr>
+    <tr><td>wil</td><td><strong>wou</strong></td></tr>
+    <tr><td>moet</td><td><strong>moes</strong></td></tr>
+    <tr><td>sal</td><td><strong>sou</strong></td></tr>
+    <tr><td>mag</td><td><strong>mog</strong></td></tr>
+    <tr><td>dink</td><td><strong>het gedink</strong></td></tr>
+  </table>
+
+  <span class="sentence-eg">
+    Ek <span class="highlight">was</span> gister siek.<br>
+    Sy <span class="highlight">kon</span> nie kom nie.
+  </span>
+
+  <div class="remember">
+    <strong>Die WERKWOORD skuif na die EINDE in die verlede tyd.</strong><br>
+    Teenwoordig: <em>Ek <u>speel</u> elke dag sokker.</em><br>
+    Verlede: <em>Ek het elke dag sokker <u>gespeel</u>.</em><br>
+    Hierdie woordorde is die grootste foutmaak-area. Oefen dit.
+  </div>
+
+  <div class="quiz" data-quiz="4">
+    <div class="quiz-header">
+      <h3>Vasvra: Verlede Tyd</h3>
+      <span class="score">0 / 5</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC 5: FUTURE TENSE ============ -->
+<section class="topic" id="t5">
+  <div class="topic-num">Onderwerp 05</div>
+  <h2 class="topic-title">Toekomende Tyd: sal + werkwoord</h2>
+  <p class="why">Toekomende tyd vertel ons iets gaan in die toekoms gebeur. Gelukkig is dit veel makliker as die verlede tyd — net "sal" by die werkwoord byvoeg.</p>
+
+  <h3>Die formule: SAL + werkwoord</h3>
+  <div class="key-idea">
+    <strong>Toekomende Tyd</strong>
+    Sit "sal" tussen die onderwerp en die werkwoord. Soos in die verlede tyd, skuif die hoofwerkwoord na die EINDE van die sin.
+  </div>
+
+  <h3>Voorbeelde</h3>
+  <table class="maths">
+    <tr><th>Teenwoordig</th><th>Toekomende</th></tr>
+    <tr><td>Ek loop skool toe.</td><td>Ek <strong>sal</strong> skool toe <strong>loop</strong>.</td></tr>
+    <tr><td>Sy speel sokker.</td><td>Sy <strong>sal</strong> sokker <strong>speel</strong>.</td></tr>
+    <tr><td>Ons eet pizza.</td><td>Ons <strong>sal</strong> pizza <strong>eet</strong>.</td></tr>
+    <tr><td>Hulle besoek Ouma.</td><td>Hulle <strong>sal</strong> Ouma <strong>besoek</strong>.</td></tr>
+  </table>
+
+  <h3>Stap-vir-stap omskakeling</h3>
+  <div class="example">
+    <div class="label">Werk-voorbeeld</div>
+    <p>Teenwoordig: <em>Bongi koop 'n nuwe rok.</em></p>
+    <div class="step">Voeg "sal" by ná die onderwerp ("Bongi sal").</div>
+    <div class="step">Skuif die werkwoord ("koop") na die einde.</div>
+    <div class="answer">Toekomende: Bongi sal 'n nuwe rok koop.</div>
+  </div>
+
+  <div class="remember">
+    <strong>Vergelyk al drie tye in een sin:</strong><br>
+    Teenwoordig: <em>Ek <u>eet</u> pap.</em><br>
+    Verlede: <em>Ek het pap <u>geëet</u>.</em><br>
+    Toekomende: <em>Ek sal pap <u>eet</u>.</em><br>
+    In albei die verlede EN toekomende tyd skuif die werkwoord na die einde.
+  </div>
+
+  <div class="quiz" data-quiz="5">
+    <div class="quiz-header">
+      <h3>Vasvra: Toekomende Tyd</h3>
+      <span class="score">0 / 4</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC 6: ADVERBS ============ -->
+<section class="topic" id="t6">
+  <div class="topic-num">Onderwerp 06</div>
+  <h2 class="topic-title">Bywoorde</h2>
+  <p class="why">'n Bywoord (ADVERB) beskryf 'n werkwoord. Dit sê vir ons HOE, WANNEER of WAAR iets gebeur. Sonder bywoorde sou ons skryfwerk baie vervelig wees.</p>
+
+  <h3>Wat is 'n bywoord?</h3>
+  <div class="key-idea">
+    <strong>Bywoord</strong>
+    'n Woord wat 'n werkwoord beskryf — gewoonlik hoe, wanneer of waar iets gebeur.
+  </div>
+
+  <h3>Drie tipes bywoorde</h3>
+
+  <p><strong>Bywoord van WYSE (hoe?)</strong></p>
+  <ul class="clean">
+    <li>vinnig, stadig, hard, sag, mooi, sleg, goed</li>
+  </ul>
+  <span class="sentence-eg">Sy loop <span class="highlight-green">vinnig</span> skool toe.</span>
+
+  <p><strong>Bywoord van TYD (wanneer?)</strong></p>
+  <ul class="clean">
+    <li>gister, vandag, môre, nou, later, altyd, dikwels, soms, nooit</li>
+  </ul>
+  <span class="sentence-eg"><span class="highlight-green">Gister</span> het ons 'n piekniek gehad.</span>
+
+  <p><strong>Bywoord van PLEK (waar?)</strong></p>
+  <ul class="clean">
+    <li>hier, daar, oral, binne, buite, agter, voor, bo, onder</li>
+  </ul>
+  <span class="sentence-eg">Die kat slaap <span class="highlight-green">buite</span>.</span>
+
+  <h3>Algemene bywoorde wat in eksamens verskyn</h3>
+  <table class="maths">
+    <tr><th>Bywoord</th><th>Engels</th><th>Tipe</th></tr>
+    <tr><td>vinnig</td><td>quickly</td><td>wyse (hoe)</td></tr>
+    <tr><td>stadig</td><td>slowly</td><td>wyse (hoe)</td></tr>
+    <tr><td>mooi</td><td>nicely / beautifully</td><td>wyse (hoe)</td></tr>
+    <tr><td>nou</td><td>now</td><td>tyd (wanneer)</td></tr>
+    <tr><td>gister</td><td>yesterday</td><td>tyd (wanneer)</td></tr>
+    <tr><td>môre</td><td>tomorrow</td><td>tyd (wanneer)</td></tr>
+    <tr><td>altyd</td><td>always</td><td>tyd (wanneer)</td></tr>
+    <tr><td>nooit</td><td>never</td><td>tyd (wanneer)</td></tr>
+    <tr><td>hier</td><td>here</td><td>plek (waar)</td></tr>
+    <tr><td>daar</td><td>there</td><td>plek (waar)</td></tr>
+  </table>
+
+  <div class="remember">
+    <strong>Stel die regte vraag om die bywoord te vind:</strong><br>
+    HOE doen sy iets? → bywoord van wyse<br>
+    WANNEER doen sy dit? → bywoord van tyd<br>
+    WAAR doen sy dit? → bywoord van plek
+  </div>
+
+  <div class="quiz" data-quiz="6">
+    <div class="quiz-header">
+      <h3>Vasvra: Bywoorde</h3>
+      <span class="score">0 / 5</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC 7: TRAPPE VAN VERGELYKING ============ -->
+<section class="topic" id="t7">
+  <div class="topic-num">Onderwerp 07</div>
+  <h2 class="topic-title">Trappe van Vergelyking</h2>
+  <p class="why">Wanneer ons dinge vergelyk, verander die adjektief: groot, groter, grootste. Goed, beter, beste. Hierdie drie vorms is die trappe van vergelyking.</p>
+
+  <h3>Die drie trappe</h3>
+  <table class="maths">
+    <tr><th>Trap</th><th>Wanneer om te gebruik</th><th>Voorbeeld</th></tr>
+    <tr><td><strong>Stellende trap</strong></td><td>Net beskryf, geen vergelyking</td><td>Sipho is <em>groot</em>.</td></tr>
+    <tr><td><strong>Vergrotende trap</strong></td><td>Vergelyk TWEE dinge (-er)</td><td>Sipho is <em>groter</em> as Bongi.</td></tr>
+    <tr><td><strong>Oortreffende trap</strong></td><td>Vergelyk DRIE of meer (die -ste)</td><td>Sipho is die <em>grootste</em> in die klas.</td></tr>
+  </table>
+
+  <h3>Reël 1: Voeg -er en -ste by</h3>
+  <table class="maths">
+    <tr><th>Stellend</th><th>Vergrotend</th><th>Oortreffend</th></tr>
+    <tr><td>groot</td><td>groter</td><td>grootste</td></tr>
+    <tr><td>klein</td><td>kleiner</td><td>kleinste</td></tr>
+    <tr><td>vinnig</td><td>vinniger</td><td>vinnigste</td></tr>
+    <tr><td>warm</td><td>warmer</td><td>warmste</td></tr>
+  </table>
+
+  <h3>Reël 2: Eindig op -d, -g, of vokaal? Voeg "-er" en "-ste" by mét aanpassings</h3>
+  <p>Sommige woorde kry 'n ekstra letter:</p>
+  <table class="maths">
+    <tr><th>Stellend</th><th>Vergrotend</th><th>Oortreffend</th></tr>
+    <tr><td>oud</td><td>ouer</td><td>oudste</td></tr>
+    <tr><td>jonk</td><td>jonger</td><td>jongste</td></tr>
+    <tr><td>lank</td><td>langer</td><td>langste</td></tr>
+    <tr><td>hoog</td><td>hoër</td><td>hoogste</td></tr>
+    <tr><td>laag</td><td>laer</td><td>laagste</td></tr>
+  </table>
+
+  <h3>Reël 3: Langer woorde gebruik MEER en MEES</h3>
+  <table class="maths">
+    <tr><th>Stellend</th><th>Vergrotend</th><th>Oortreffend</th></tr>
+    <tr><td>interessant</td><td>meer interessant</td><td>mees interessant</td></tr>
+    <tr><td>moeilik</td><td>moeiliker</td><td>moeilikste</td></tr>
+    <tr><td>belangrik</td><td>belangriker</td><td>belangrikste</td></tr>
+  </table>
+
+  <h3>Reël 4: Onreëlmatige vorms — moet net memoriseer</h3>
+  <table class="maths">
+    <tr><th>Stellend</th><th>Vergrotend</th><th>Oortreffend</th></tr>
+    <tr><td>goed</td><td>beter</td><td>beste</td></tr>
+    <tr><td>sleg</td><td>slegter</td><td>slegste</td></tr>
+    <tr><td>baie</td><td>meer</td><td>meeste</td></tr>
+    <tr><td>min</td><td>minder</td><td>minste</td></tr>
+    <tr><td>graag</td><td>liewer</td><td>liefste</td></tr>
+  </table>
+
+  <div class="remember">
+    <strong>Onthou: "AS" in vergrotende trap, "die" in oortreffende trap.</strong><br>
+    Vergrotend: Sipho is groter <strong>as</strong> Bongi.<br>
+    Oortreffend: Sipho is <strong>die</strong> grootste in die klas.<br>
+    Moenie "as" gebruik in die oortreffende trap nie.
+  </div>
+
+  <div class="quiz" data-quiz="7">
+    <div class="quiz-header">
+      <h3>Vasvra: Trappe van Vergelyking</h3>
+      <span class="score">0 / 5</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ TOPIC 8: MEERVOUDE & VERKLEINWOORDE ============ -->
+<section class="topic" id="t8">
+  <div class="topic-num">Onderwerp 08</div>
+  <h2 class="topic-title">Meervoude &amp; Verkleinwoorde</h2>
+  <p class="why">'n Meervoud (PLURAL) is die woord vir MEER as een. Een hond, twee honde. 'n Verkleinwoord (DIMINUTIVE) maak iets kleiner of voeg liefde by. Hond → hondjie. Beide is reëls wat in elke eksamen kom.</p>
+
+  <h3>Meervoude — die hoofreël</h3>
+  <div class="key-idea">
+    <strong>Meervoud</strong>
+    Voeg gewoonlik <strong>-e</strong> of <strong>-s</strong> by die einde van die woord.
+  </div>
+
+  <p><strong>Reël 1: Voeg -e by</strong> (die meeste woorde)</p>
+  <ul class="clean">
+    <li>hond → hond<strong>e</strong> &nbsp;·&nbsp; boek → boek<strong>e</strong> &nbsp;·&nbsp; tafel → tafel<strong>s</strong></li>
+    <li>maand → maand<strong>e</strong> &nbsp;·&nbsp; been → ben<strong>e</strong>* &nbsp;·&nbsp; oog → oë*</li>
+  </ul>
+  <p>*Sommige woorde verloor 'n letter (been → bene) of kry 'n deelteken (oog → oë).</p>
+
+  <p><strong>Reël 2: Eindig op 'n vokaal? Voeg -'s of -e by</strong></p>
+  <ul class="clean">
+    <li>foto → foto<strong>'s</strong> &nbsp;·&nbsp; ma → ma<strong>'s</strong> &nbsp;·&nbsp; ouma → ouma<strong>s</strong></li>
+  </ul>
+
+  <p><strong>Reël 3: Eindig op -d, -g, of -s? Verdubbel die laaste konsonant</strong></p>
+  <ul class="clean">
+    <li>bed → bed<strong>de</strong> &nbsp;·&nbsp; trap → trap<strong>pe</strong> &nbsp;·&nbsp; vis → vis<strong>se</strong></li>
+    <li>hek → hek<strong>ke</strong> &nbsp;·&nbsp; stop → stop<strong>pe</strong></li>
+  </ul>
+
+  <p><strong>Reël 4: Onreëlmatige meervoude — moet net memoriseer</strong></p>
+  <table class="maths">
+    <tr><th>Enkelvoud</th><th>Meervoud</th></tr>
+    <tr><td>kind</td><td>kinders</td></tr>
+    <tr><td>man</td><td>mans / manne</td></tr>
+    <tr><td>vrou</td><td>vroue / vrouens</td></tr>
+    <tr><td>boom</td><td>bome</td></tr>
+    <tr><td>brief</td><td>briewe</td></tr>
+    <tr><td>skoen</td><td>skoene</td></tr>
+    <tr><td>blaar</td><td>blare</td></tr>
+  </table>
+
+  <h3>Verkleinwoorde — kleiner maak met -tjie of -jie</h3>
+  <div class="key-idea">
+    <strong>Verkleinwoord</strong>
+    'n Vorm wat 'n ding kleiner laat klink, of meer liefdevol. Gevorm deur 'n agtervoegsel (suffix) by die woord by te voeg.
+  </div>
+
+  <h3>Die hoofagtervoegsels</h3>
+  <table class="maths">
+    <tr><th>Agtervoegsel</th><th>Wanneer om te gebruik</th><th>Voorbeelde</th></tr>
+    <tr><td><strong>-tjie</strong></td><td>Na 'n vokaal of l, n, r</td><td>boom → boompie? NEE: <em>boompie</em> kry -pie. Sien onder.</td></tr>
+    <tr><td><strong>-jie</strong></td><td>Na meeste konsonante</td><td>bal → balletjie, kat → katjie</td></tr>
+    <tr><td><strong>-ie</strong></td><td>Na 'd' of 'k'</td><td>hand → handjie, sak → sakkie</td></tr>
+    <tr><td><strong>-pie</strong></td><td>Na 'm' (na 'n vokaal)</td><td>boom → boompie, lam → lammetjie</td></tr>
+    <tr><td><strong>-kie</strong></td><td>Na 'ng' of 'nk'</td><td>ring → rinkie, koning → koninkie</td></tr>
+  </table>
+
+  <h3>Algemene verkleinwoorde</h3>
+  <table class="maths">
+    <tr><th>Woord</th><th>Verkleinwoord</th></tr>
+    <tr><td>hond</td><td>hondjie</td></tr>
+    <tr><td>kat</td><td>katjie</td></tr>
+    <tr><td>boek</td><td>boekie</td></tr>
+    <tr><td>seun</td><td>seuntjie</td></tr>
+    <tr><td>dogter</td><td>dogtertjie</td></tr>
+    <tr><td>boom</td><td>boompie</td></tr>
+    <tr><td>man</td><td>mannetjie</td></tr>
+    <tr><td>perd</td><td>perdjie</td></tr>
+    <tr><td>huis</td><td>huisie</td></tr>
+    <tr><td>bal</td><td>balletjie</td></tr>
+  </table>
+
+  <div class="remember">
+    <strong>Liefdevol of klein</strong> — verkleinwoorde dui nie net 'n kleiner ding aan nie. Hulle wys ook liefde of vertroulikheid. "My boetie", "die hondjie" — dit voel warmer.
+  </div>
+
+  <div class="quiz" data-quiz="8">
+    <div class="quiz-header">
+      <h3>Vasvra: Meervoude &amp; Verkleinwoorde</h3>
+      <span class="score">0 / 5</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC 9: SINONIEME & ANTONIEME ============ -->
+<section class="topic" id="t9">
+  <div class="topic-num">Onderwerp 09</div>
+  <h2 class="topic-title">Sinonieme &amp; Antonieme</h2>
+  <p class="why">Sinonieme is woorde met dieselfde betekenis. Antonieme is woorde met die teenoorgestelde betekenis. Dit maak jou skryfwerk ryker en help jou nuwe woorde leer.</p>
+
+  <h3>Sinonieme — dieselfde betekenis</h3>
+  <div class="key-idea">
+    <strong>Sinoniem</strong>
+    'n Woord wat dieselfde of byna dieselfde beteken as 'n ander woord.
+  </div>
+
+  <table class="maths">
+    <tr><th>Woord</th><th>Sinonieme</th></tr>
+    <tr><td>bly</td><td>gelukkig, vrolik, opgewonde</td></tr>
+    <tr><td>hartseer</td><td>droewig, ongelukkig, neerslagtig</td></tr>
+    <tr><td>groot</td><td>enorm, reusagtig, geweldig</td></tr>
+    <tr><td>klein</td><td>tinger, miniatuur, fyn</td></tr>
+    <tr><td>vinnig</td><td>flink, rats, snel</td></tr>
+    <tr><td>mooi</td><td>pragtig, sjarmant, aantreklik</td></tr>
+    <tr><td>sleg</td><td>swak, vrot, aaklig</td></tr>
+    <tr><td>baie</td><td>talle, oorvloedig, ontelbaar</td></tr>
+    <tr><td>begin</td><td>aanvang, start, kommenseer</td></tr>
+    <tr><td>einde</td><td>slot, afsluiting</td></tr>
+  </table>
+
+  <h3>Antonieme — teenoorgestelde betekenis</h3>
+  <div class="key-idea">
+    <strong>Antoniem</strong>
+    'n Woord wat die TEENOORGESTELDE van 'n ander woord beteken.
+  </div>
+
+  <table class="maths">
+    <tr><th>Woord</th><th>Antoniem</th></tr>
+    <tr><td>warm</td><td>koud</td></tr>
+    <tr><td>groot</td><td>klein</td></tr>
+    <tr><td>bly</td><td>hartseer</td></tr>
+    <tr><td>vinnig</td><td>stadig</td></tr>
+    <tr><td>sterk</td><td>swak</td></tr>
+    <tr><td>jonk</td><td>oud</td></tr>
+    <tr><td>lig</td><td>donker / swaar</td></tr>
+    <tr><td>oop</td><td>toe</td></tr>
+    <tr><td>vol</td><td>leeg</td></tr>
+    <tr><td>dag</td><td>nag</td></tr>
+    <tr><td>lief</td><td>haat</td></tr>
+    <tr><td>hoog</td><td>laag</td></tr>
+    <tr><td>diep</td><td>vlak</td></tr>
+    <tr><td>ryk</td><td>arm</td></tr>
+    <tr><td>vroeg</td><td>laat</td></tr>
+  </table>
+
+  <h3>Antonieme met voorvoegsels (prefixes)</h3>
+  <p>Sommige antonieme word gevorm deur 'n voorvoegsel by te voeg:</p>
+  <table class="maths">
+    <tr><th>Woord</th><th>Voorvoegsel</th><th>Antoniem</th></tr>
+    <tr><td>gelukkig</td><td>on-</td><td>ongelukkig</td></tr>
+    <tr><td>vriendelik</td><td>on-</td><td>onvriendelik</td></tr>
+    <tr><td>moontlik</td><td>on-</td><td>onmoontlik</td></tr>
+    <tr><td>eerlik</td><td>on-</td><td>oneerlik</td></tr>
+  </table>
+
+  <div class="remember">
+    <strong>Maklike geheue-truuk:</strong><br>
+    <strong>SIN</strong>oniem = <strong>SAME</strong> meaning (klink dieselfde).<br>
+    <strong>ANTI</strong> = teen / opposite. ANT-oniem = TEENOORGESTELDE.
+  </div>
+
+  <div class="quiz" data-quiz="9">
+    <div class="quiz-header">
+      <h3>Vasvra: Sinonieme &amp; Antonieme</h3>
+      <span class="score">0 / 4</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC 10: HOMOFONE & HOMONIEME ============ -->
+<section class="topic" id="t10">
+  <div class="topic-num">Onderwerp 10</div>
+  <h2 class="topic-title">Homofone &amp; Homonieme</h2>
+  <p class="why">Hierdie is die woorde wat dieselfde KLINK maar verskillende betekenisse het. As jy hulle deurmekaar kry, verander dit die hele sin se betekenis. Belangrik om te ken.</p>
+
+  <h3>Die verskil</h3>
+  <div class="key-idea">
+    <strong>Homofone</strong>
+    Woorde wat dieselfde KLINK maar VERSKILLEND gespel word en verskillende betekenisse het. (Homo = dieselfde, fonos = klank.)
+  </div>
+  <div class="key-idea">
+    <strong>Homonieme</strong>
+    Woorde wat dieselfde gespel word EN dieselfde klink, maar verskillende betekenisse het. (Homo = dieselfde, nyma = naam.)
+  </div>
+
+  <h3>Algemene Afrikaanse homofone</h3>
+  <table class="maths">
+    <tr><th>Woord</th><th>Betekenis</th><th>Voorbeeld</th></tr>
+    <tr><td><strong>my</strong></td><td>besitlik (mine)</td><td>Dit is <em>my</em> boek.</td></tr>
+    <tr><td><strong>mei</strong></td><td>die maand Mei</td><td>Hy is in <em>Mei</em> gebore.</td></tr>
+    <tr><td><strong>wei</strong></td><td>graslande (om vee te wei)</td><td>Die koeie <em>wei</em> in die veld.</td></tr>
+    <tr><td><strong>lyk</strong></td><td>lyk (look like) / 'n dooie liggaam</td><td>Sy <em>lyk</em> moeg. / Die <em>lyk</em> lê stil.</td></tr>
+    <tr><td><strong>tyd</strong></td><td>time</td><td>Wat is die <em>tyd</em>?</td></tr>
+    <tr><td><strong>teid</strong></td><td>nie 'n woord</td><td>—</td></tr>
+    <tr><td><strong>roer</strong></td><td>om iets te meng</td><td><em>Roer</em> die sop.</td></tr>
+    <tr><td><strong>rou</strong></td><td>not cooked / ungekook</td><td>Die vleis is <em>rou</em>.</td></tr>
+    <tr><td><strong>rou (treur)</strong></td><td>treur oor iets</td><td>Sy <em>rou</em> oor haar ouma.</td></tr>
+    <tr><td><strong>wei</strong></td><td>graslande</td><td>Die skape in die <em>wei</em>.</td></tr>
+    <tr><td><strong>wy</strong></td><td>om toe te wy</td><td>Ek <em>wy</em> my tyd aan studie.</td></tr>
+  </table>
+
+  <h3>Homonieme — dieselfde woord, verskillende betekenisse</h3>
+  <table class="maths">
+    <tr><th>Woord</th><th>Betekenis 1</th><th>Betekenis 2</th></tr>
+    <tr><td>bank</td><td>'n meubelstuk om op te sit</td><td>'n plek waar jy geld stoor</td></tr>
+    <tr><td>blad</td><td>'n bladsy van 'n boek</td><td>die plat deel van 'n mes</td></tr>
+    <tr><td>kop</td><td>jou kop (deel van die liggaam)</td><td>'n koppie (om koffie uit te drink)</td></tr>
+    <tr><td>arm</td><td>jou arm (liggaamsdeel)</td><td>nie ryk nie (poor)</td></tr>
+    <tr><td>stoel</td><td>'n stoel om op te sit</td><td>'n boer "stoel" diere (raise)</td></tr>
+    <tr><td>vlieg</td><td>om in die lug te beweeg</td><td>'n vlieg (die insek)</td></tr>
+    <tr><td>blaar</td><td>'n boom-blaar (leaf)</td><td>'n blaar op die vel (blister)</td></tr>
+    <tr><td>spel</td><td>'n speletjie</td><td>om die letters van 'n woord op te noem</td></tr>
+  </table>
+
+  <div class="remember">
+    <strong>Onthou die verskil:</strong><br>
+    <strong>HOMOFONE</strong> — <em>foon</em> beteken klank. Dieselfde KLANK, verskillende spelling.<br>
+    <strong>HOMONIEME</strong> — <em>niem</em> beteken naam. Dieselfde NAAM (spelling) en klank, verskillende betekenis.
+  </div>
+
+  <div class="quiz" data-quiz="10">
+    <div class="quiz-header">
+      <h3>Vasvra: Homofone &amp; Homonieme</h3>
+      <span class="score">0 / 4</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC 11: ONTKENNING ============ -->
+<section class="topic" id="t11">
+  <div class="topic-num">Onderwerp 11</div>
+  <h2 class="topic-title">Ontkenning: nie … nie</h2>
+  <p class="why">Afrikaans het 'n unieke reël: ons gebruik gewoonlik TWEE "nie's" in 'n negatiewe sin. Engels: "I do not see the dog." Afrikaans: "Ek sien <strong>nie</strong> die hond <strong>nie</strong>." Dit klink vreemd, maar daar's 'n reël.</p>
+
+  <h3>Die hoofreël: nie … nie (dubbele ontkenning)</h3>
+  <div class="key-idea">
+    <strong>Die Nie … Nie Reël</strong>
+    In 'n negatiewe Afrikaanse sin gebruik ons gewoonlik TWEE "nie's": een aan die begin van die ontkenning, en EEN AAN DIE EINDE VAN DIE SIN.
+  </div>
+
+  <h3>Voorbeelde</h3>
+  <table class="maths">
+    <tr><th>Positief</th><th>Negatief</th></tr>
+    <tr><td>Sy is bly.</td><td>Sy is <strong>nie</strong> bly <strong>nie</strong>.</td></tr>
+    <tr><td>Ek het 'n boek.</td><td>Ek het <strong>nie</strong> 'n boek <strong>nie</strong>.</td></tr>
+    <tr><td>Hulle hou van sokker.</td><td>Hulle hou <strong>nie</strong> van sokker <strong>nie</strong>.</td></tr>
+    <tr><td>Die hond blaf elke nag.</td><td>Die hond blaf <strong>nie</strong> elke nag <strong>nie</strong>.</td></tr>
+  </table>
+
+  <h3>Die uitsondering: kort sinne met "nie" net aan die einde</h3>
+  <p>As die sin baie kort is en die werkwoord is reeds heel naby aan die einde, kan ons soms net EEN "nie" gebruik:</p>
+  <ul class="clean">
+    <li>"Hy slaap." → "Hy slaap nie." (kort genoeg)</li>
+    <li>"Sy lag." → "Sy lag nie."</li>
+  </ul>
+  <p>MAAR die veiliger keuse is altyd om <strong>twee "nie's"</strong> te gebruik. Geen onderwyser sal 'n leerling penaliseer vir twee "nie's" nie.</p>
+
+  <h3>Ander negatiewe woorde</h3>
+  <p>Die woorde "geen", "nooit", "niemand", "niks" werk soortgelyk — hulle vereis ook 'n "nie" aan die einde van die sin:</p>
+  <table class="maths">
+    <tr><th>Negatiewe Woord</th><th>Voorbeeld</th></tr>
+    <tr><td><strong>geen</strong> (no / none)</td><td>Ek het <strong>geen</strong> geld <strong>nie</strong>.</td></tr>
+    <tr><td><strong>nooit</strong> (never)</td><td>Hy gaan <strong>nooit</strong> skool toe <strong>nie</strong>.</td></tr>
+    <tr><td><strong>niemand</strong> (nobody)</td><td><strong>Niemand</strong> wil kom <strong>nie</strong>.</td></tr>
+    <tr><td><strong>niks</strong> (nothing)</td><td>Daar is <strong>niks</strong> in die yskas <strong>nie</strong>.</td></tr>
+  </table>
+
+  <div class="remember">
+    <strong>Die "nie" aan die einde is NIE optioneel nie</strong> (sien wat ek daar gedoen het?).<br>
+    Vergeet dit en jou sin klink halfgepak. Onthou: ELKE keer wat jy 'n negatiewe sin skryf, voeg 'n "nie" aan die einde by.
+  </div>
+
+  <h3>Vrae in die negatief</h3>
+  <p>Vrae volg dieselfde reël:</p>
+  <ul class="clean">
+    <li>"Hou jy van sokker?" → "Hou jy <strong>nie</strong> van sokker <strong>nie</strong>?"</li>
+    <li>"Is sy hier?" → "Is sy <strong>nie</strong> hier <strong>nie</strong>?"</li>
+  </ul>
+
+  <div class="quiz" data-quiz="11">
+    <div class="quiz-header">
+      <h3>Vasvra: Ontkenning</h3>
+      <span class="score">0 / 5</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC 12: DIRECT & INDIRECT SPEECH ============ -->
+<section class="topic" id="t12">
+  <div class="topic-num">Onderwerp 12</div>
+  <h2 class="topic-title">Direkte &amp; Indirekte Rede</h2>
+  <p class="why">Daar's twee maniere om weer te gee wat iemand gesê het. DIREKTE rede haal die persoon se presiese woorde aan. INDIREKTE rede vertel wat hulle gesê het sonder die presiese woorde.</p>
+
+  <h3>Direkte Rede — presiese woorde</h3>
+  <div class="key-idea">
+    <strong>Direkte Rede</strong>
+    Die PRESIESE woorde wat gesê is, binne aanhalingstekens ("…").
+  </div>
+  <span class="sentence-eg">Bongi sê, "Ek gaan winkel toe."</span>
+
+  <h3>Indirekte Rede — verslag wat gesê is</h3>
+  <div class="key-idea">
+    <strong>Indirekte Rede</strong>
+    Rapporteer wat iemand gesê het, sonder aanhalingstekens, gewoonlik met "dat".
+  </div>
+  <span class="sentence-eg">Bongi sê <span class="highlight">dat sy winkel toe gaan</span>.</span>
+
+  <h3>Die reëls vir omskakeling — wat verander</h3>
+  <p>Wanneer jy direkte → indirekte rede verander, verander VIER dinge:</p>
+  <table class="maths">
+    <tr><th>1. Aanhalingstekens</th><td>VERWYDER.</td></tr>
+    <tr><th>2. Voornaamwoorde</th><td>Verander om by die nuwe spreker te pas (ek → hy/sy; my → sy/haar).</td></tr>
+    <tr><th>3. Werkwoord-tyd</th><td>Skuif een stap terug in die verlede (teenwoordig → verlede).</td></tr>
+    <tr><th>4. Tyd-woorde</th><td>Verander om te pas (nou → toe; vandag → daardie dag; môre → die volgende dag).</td></tr>
+  </table>
+
+  <h3>Werk-voorbeeld</h3>
+  <div class="example">
+    <div class="label">Direkte → Indirekte</div>
+    <p><strong>Direkte:</strong> Sipho sê, "Ek is vandag moeg."</p>
+    <div class="step">Verwyder aanhalingstekens en die komma na "sê".</div>
+    <div class="step">Voeg "dat" by na "sê".</div>
+    <div class="step">"Ek" word "hy" (Sipho is die spreker).</div>
+    <div class="step">"is" (teenwoordig) word "was" (verlede).</div>
+    <div class="step">"vandag" word "daardie dag".</div>
+    <div class="answer">Indirekte: Sipho sê dat hy daardie dag moeg was.</div>
+  </div>
+
+  <h3>Werkwoord-veranderings — die tabel</h3>
+  <table class="maths">
+    <tr><th>Direkte (Teenwoordig)</th><th>Indirekte (Verlede)</th></tr>
+    <tr><td>is</td><td>was</td></tr>
+    <tr><td>het</td><td>het gehad</td></tr>
+    <tr><td>sal</td><td>sou</td></tr>
+    <tr><td>kan</td><td>kon</td></tr>
+    <tr><td>moet</td><td>moes</td></tr>
+    <tr><td>wil</td><td>wou</td></tr>
+    <tr><td>loop</td><td>het geloop</td></tr>
+  </table>
+
+  <h3>Tyd-woord veranderings</h3>
+  <table class="maths">
+    <tr><th>Direkte</th><th>Indirekte</th></tr>
+    <tr><td>nou</td><td>toe</td></tr>
+    <tr><td>vandag</td><td>daardie dag</td></tr>
+    <tr><td>môre</td><td>die volgende dag</td></tr>
+    <tr><td>gister</td><td>die vorige dag</td></tr>
+    <tr><td>hier</td><td>daar</td></tr>
+    <tr><td>hierdie</td><td>daardie</td></tr>
+  </table>
+
+  <div class="remember">
+    <strong>Die 4-stap resep (direk → indirek):</strong><br>
+    1. Verwyder aanhalingstekens.<br>
+    2. Voeg "dat" by.<br>
+    3. Verander voornaamwoorde om by die nuwe spreker te pas.<br>
+    4. Skuif werkwoord-tyd een stap terug.
+  </div>
+
+  <div class="quiz" data-quiz="12">
+    <div class="quiz-header">
+      <h3>Vasvra: Direkte &amp; Indirekte Rede</h3>
+      <span class="score">0 / 4</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ TOPIC 13: BEGRIP & OPSOMMING ============ -->
+<section class="topic" id="t13">
+  <div class="topic-num">Onderwerp 13</div>
+  <h2 class="topic-title">Begrip &amp; Opsomming</h2>
+  <p class="why">Begrip beteken om te VERSTAAN wat jy lees. Opsomming beteken om die hooflyne in jou eie woorde kort weer te gee. In Afrikaans-eksamens kry jy 'n stuk om te lees, met vrae daaroor. Hier verloor leerlinge gewoonlik die meeste punte — nie omdat hulle nie verstaan nie, maar omdat hulle ná die vraag haastig antwoord.</p>
+
+  <h3>Begrip — die 3-stap metode</h3>
+  <ol class="clean">
+    <li><strong>Lees die stuk EEN keer deur</strong> sonder om te stop. Kry net die algemene idee.</li>
+    <li><strong>Lees die VRAE.</strong> Nou weet jy waarna om te soek.</li>
+    <li><strong>Lees die stuk WEER.</strong> Hierdie keer, onderstreep die dele wat die vrae beantwoord.</li>
+  </ol>
+
+  <h3>Tipes vrae — elkeen toets iets anders</h3>
+  <table class="maths">
+    <tr><th>Tipe</th><th>Wat dit vra</th><th>Hoe om te antwoord</th></tr>
+    <tr><td><strong>Letterlik / Direk</strong></td><td>Antwoord is in die teks.</td><td>Kopieer uit die teks (of herfraseer).</td></tr>
+    <tr><td><strong>Afleiding</strong></td><td>Antwoord is "tussen die lyne".</td><td>Gebruik leidrade in die teks + jou logika.</td></tr>
+    <tr><td><strong>Woordeskat</strong></td><td>"Wat beteken hierdie woord?"</td><td>Kyk na woorde rondom dit vir 'n leidraad.</td></tr>
+    <tr><td><strong>Jou mening</strong></td><td>"Dink jy …?"</td><td>Gee JOU mening + 'n rede uit die teks.</td></tr>
+  </table>
+
+  <h3>Antwoord-sleutelwoorde</h3>
+  <ul class="clean">
+    <li><strong>"Haal aan"</strong> = kopieer die presiese woorde uit die teks, met aanhalingstekens.</li>
+    <li><strong>"In jou eie woorde"</strong> = herfraseer. Moenie kopieer nie.</li>
+    <li><strong>"Gee twee redes"</strong> = gee TWEE. Nie een nie. Nie drie nie.</li>
+    <li><strong>"Waar of vals — gee 'n rede"</strong> = die PUNT is vir die rede.</li>
+  </ul>
+
+  <div class="remember">
+    <strong>Kyk na die PUNTE per vraag.</strong><br>
+    'n 1-punt-vraag wil EEN ding hê. 'n 2-punt-vraag wil TWEE dinge hê. 'n 3-punt-vraag wil drie dinge of 'n langer verduideliking hê. Punte vertel jou hoeveel om te skryf.
+  </div>
+
+  <h3>Volsinne — altyd</h3>
+  <p>Antwoord in VOLSINNE, nie in een woord nie.</p>
+  <ul class="clean">
+    <li>Vraag: "Waarom was Themba laat?"</li>
+    <li>Slegte antwoord: "Bus."</li>
+    <li>Goeie antwoord: "Themba was laat omdat sy bus stukkend was."</li>
+  </ul>
+
+  <h3>Opsomming — die kortvorm</h3>
+  <p>'n Opsomming is 'n kort weergawe van 'n langer teks. Jy hou die belangrikste punte en gooi die res weg.</p>
+
+  <table class="maths">
+    <tr><th>HOU</th><th>LOS UIT</th></tr>
+    <tr><td>Hoof-idees</td><td>Voorbeelde</td></tr>
+    <tr><td>Belangrike feite (datums, name)</td><td>Herhaalde inligting</td></tr>
+    <tr><td>Die oorhoofse argument</td><td>Beskrywings / adjektiewe</td></tr>
+    <tr><td>Oorsaak en gevolg</td><td>Direkte rede / aanhalings</td></tr>
+  </table>
+
+  <h3>Die 4-stap opsommingsmetode</h3>
+  <ol class="clean">
+    <li><strong>Lees die stuk twee keer.</strong> Eers vir oorsig, dan stadig.</li>
+    <li><strong>Onderstreep die hoofpunte.</strong> Gewoonlik een per paragraaf.</li>
+    <li><strong>Skryf die punte in JOU eie woorde.</strong></li>
+    <li><strong>Tel die woorde.</strong> Bly binne die limiet.</li>
+  </ol>
+
+  <div class="remember">
+    <strong>Tel jou woorde en skryf die getal aan die einde.</strong> "Woordetelling: 58 woorde." Dit is dikwels 'n half-punt op sigself. Sonder dit kan jy 'n maklike punt verloor.
+  </div>
+
+  <div class="quiz" data-quiz="13">
+    <div class="quiz-header">
+      <h3>Vasvra: Begrip &amp; Opsomming</h3>
+      <span class="score">0 / 5</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC 14: INFORMELE BRIEF ============ -->
+<section class="topic" id="t14">
+  <div class="topic-num">Onderwerp 14</div>
+  <h2 class="topic-title">Informele Brief</h2>
+  <p class="why">'n Informele brief skryf ons aan iemand wat ons KEN — 'n vriend, niggie, ouma, neef. Dit is praterig en warm. In eksamens kry jy punte vir die regte FORMAT (jou adres, datum, groet, einde) — nie net vir wat jy sê nie.</p>
+
+  <h3>Die formaat — ses dele in hierdie volgorde</h3>
+  <ol class="clean">
+    <li><strong>Jou adres</strong> — bo REGS</li>
+    <li><strong>Die datum</strong> — onder jou adres (ook regs)</li>
+    <li><strong>Aanhef</strong> — LINKS, bv. "Liewe Tannie Lerato,"</li>
+    <li><strong>Die boodskap</strong> — drie paragrawe is veilig</li>
+    <li><strong>Afsluiting</strong> — bv. "Liefde," / "Baie liefde,"</li>
+    <li><strong>Jou naam</strong> — net jou voornaam</li>
+  </ol>
+
+  <h3>Voorbeeld-uitleg</h3>
+  <div class="letter-sample">                                                                  14 Akasia Straat
+                                                                  Sandton
+                                                                  2196
+                                                                  22 Mei 2026
+
+Liewe Tannie Lerato,
+
+Ek hoop tannie en die familie is gesond en gelukkig. Ek skryf om vir tannie te vertel van my nuwe skool en die vriende wat ek gemaak het.
+
+My gunsteling vak is Natuurwetenskappe omdat ons proewe doen. Verlede week het ons 'n mini-vulkaan gemaak met asyn en koeksoda. Dit was die opwindendste les ooit! My nuwe beste vriendin is Bongi. Sy bly twee strate van ons af en ons stap elke dag saam huis toe.
+
+Sê asseblief vir Oom Sipho ek groet hom. Ek mis Tannie se koeksisters — bring asseblief 'n bietjie volgende maand wanneer Tannie kuier.
+
+Baie liefde,
+Lebo</div>
+
+  <div class="remember">
+    <strong>Die 3-paragraaf reël:</strong><br>
+    Paragraaf 1 — vriendelike opening ("Hoe gaan dit? Ek skryf omdat …")<br>
+    Paragraaf 2 — die hoofnuus / storie<br>
+    Paragraaf 3 — afsluiting ("Hoop om julle gou te sien")
+  </div>
+
+  <h3>Toon — INFORMEEL beteken ontspanne</h3>
+  <ul class="clean">
+    <li>Praat soos jy met die persoon sou praat — vriendelik en eerlik.</li>
+    <li>Jy mag vrae vra ("Hoe gaan dit met Bonnie?").</li>
+    <li>Uitroeptekens is OK ("Wat 'n wonderlike verrassing!").</li>
+    <li>Gebruik die persoon se voornaam of titel ("Tannie", "Oupa", "Niggie").</li>
+  </ul>
+
+  <h3>Algemene Afrikaanse brief-uitdrukkings</h3>
+  <table class="maths">
+    <tr><th>Engels</th><th>Afrikaans</th></tr>
+    <tr><td>How are you?</td><td>Hoe gaan dit met jou?</td></tr>
+    <tr><td>I hope you are well</td><td>Ek hoop dit gaan goed met jou</td></tr>
+    <tr><td>I'm writing to tell you…</td><td>Ek skryf om vir jou te vertel…</td></tr>
+    <tr><td>Please greet…</td><td>Groet asseblief vir…</td></tr>
+    <tr><td>I miss you</td><td>Ek mis jou</td></tr>
+    <tr><td>Hope to see you soon</td><td>Hoop om jou gou te sien</td></tr>
+    <tr><td>Lots of love</td><td>Baie liefde / Liefde</td></tr>
+  </table>
+
+  <h3>Wat om NIE te doen NIE</h3>
+  <ul class="clean">
+    <li>Moenie "Geagte Meneer/Mevrou" gebruik nie — dit is formeel.</li>
+    <li>Moenie eindig met "Die uwe" nie — ook formeel.</li>
+    <li>Moenie jou volle naam onderaan skryf nie — net jou voornaam.</li>
+    <li>Moenie die komma vergeet ná die aanhef en die afsluiting nie.</li>
+  </ul>
+
+  <div class="quiz" data-quiz="14">
+    <div class="quiz-header">
+      <h3>Vasvra: Informele Brief</h3>
+      <span class="score">0 / 4</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Afrikaans is logies — leer die reëls, en die taal gee jou nie verrassings nie. 💪
+</footer>
+
+<div class="progress-pill" id="progress-pill">0 / 63 korrek</div>
+
+
+<script>
+const quizzes = {
+  1: [
+    { q: "Watter een is 'n selfstandige naamwoord?", opts: ["loop", "vinnig", "tafel", "groot"], correct: 2, why: "'Tafel' is 'n ding (selfstandige naamwoord). 'Loop' is 'n werkwoord, 'vinnig' is 'n bywoord, 'groot' is 'n adjektief." },
+    { q: "Watter sin gebruik die lidwoord 'n korrek?", opts: ["'N hond blaf.", "'n Hond blaf.", "n hond blaf.", "'n hond Blaf."], correct: 1, why: "Skryf 'n altyd met 'n apostroof. Aan die begin van 'n sin kry die volgende woord die hoofletter, NIE die 'n self nie. So: 'n Hond blaf." },
+    { q: "Wanneer gebruik ons 'die'?", opts: ["Vir enige een van iets", "Vir 'n spesifieke ding", "Net by name", "Nooit nie"], correct: 1, why: "'Die' is die bepaalde lidwoord — gebruik dit wanneer jy van 'n SPESIFIEKE ding praat. 'n is onbepaald — vir enige een van iets." },
+    { q: "Watter woord moet 'n hoofletter kry?", opts: ["hond", "sandton", "tafel", "loop"], correct: 1, why: "Eiename (persone, plekke, lande) kry altyd 'n hoofletter. 'Sandton' is 'n plek, dus dit is altyd 'Sandton'. Hond en tafel is algemene naamwoorde." }
+  ],
+  2: [
+    { q: "Watter is 'n persoonlike voornaamwoord?", opts: ["boek", "loop", "hy", "vinnig"], correct: 2, why: "'Hy' is 'n persoonlike voornaamwoord wat 'n manlike persoon vervang. Boek is 'n selfstandige naamwoord, loop 'n werkwoord, vinnig 'n bywoord." },
+    { q: "Watter woord vervang 'Tshepiso' in: 'Tshepiso is gelukkig'?", opts: ["hy", "sy", "hulle", "ons"], correct: 1, why: "Tshepiso is 'n vroulike naam, dus gebruik ons 'sy' om dit te vervang. 'Sy is gelukkig.'" },
+    { q: "Watter besitlike voornaamwoord pas: 'Dit is ___ boek.' (joune)?", opts: ["my", "jou", "haar", "ons"], correct: 1, why: "'Jou' is die besitlike vorm wat met 'jy' verbind word. My = mine, haar = hers, ons = ours." },
+    { q: "In die sin 'Sy gee die bal vir hom,' wie ontvang die bal?", opts: ["Sy", "die bal", "hom", "vir"], correct: 2, why: "'Hom' is die voorwerp-vorm — die persoon wat die aksie ontvang. 'Sy' is die onderwerp (doen die aksie)." },
+    { q: "Watter aanwysende voornaamwoord wys na iets NABY?", opts: ["daardie", "daai", "hierdie", "wat"], correct: 2, why: "'Hierdie' wys na iets naby (this/these). 'Daardie' en 'daai' wys na iets verder weg (that/those)." }
+  ],
+  3: [
+    { q: "Watter woord is 'n werkwoord?", opts: ["mooi", "hond", "lees", "stadig"], correct: 2, why: "'Lees' is 'n aksie — 'n werkwoord. Mooi is 'n adjektief, hond 'n naamwoord, stadig 'n bywoord." },
+    { q: "Hoe sê jy 'they walk' in Afrikaans?", opts: ["Hulle loops", "Hulle loop", "Hulle gloop", "Hulle is loop"], correct: 1, why: "In Afrikaans verander die werkwoord NIE met die persoon nie. Dit bly altyd 'loop' — ek loop, jy loop, hy loop, ons loop, hulle loop." },
+    { q: "Watter sin is in die teenwoordige tyd?", opts: ["Sy het 'n boek gelees.", "Sy lees 'n boek.", "Sy sal 'n boek lees.", "Sy het 'n boek gehad."], correct: 1, why: "Teenwoordige tyd = NOU. 'Sy lees 'n boek' — sy doen dit nou. Die ander is verlede en toekomende tyd." },
+    { q: "Hoe vertaal jy 'I have a cat' na Afrikaans?", opts: ["Ek is 'n kat.", "Ek het 'n kat.", "Ek was 'n kat.", "Ek sal 'n kat."], correct: 1, why: "'Het' beteken 'have/has'. 'Ek het 'n kat.' Pasop: 'is' beteken am/is/are; 'was' is die verlede vorm van 'is'." }
+  ],
+  4: [
+    { q: "Wat is die korrekte verlede tyd van: 'Ek speel sokker.'?", opts: ["Ek het sokker gespeel.", "Ek speel het sokker.", "Ek het gespeel sokker.", "Ek gespeel sokker."], correct: 0, why: "Die formule: HET na die onderwerp, werkwoord met GE- na die einde. So: Ek + het + (sokker) + gespeel." },
+    { q: "Wat is die verlede tyd van 'Ek loop skool toe'?", opts: ["Ek het skool toe geloop.", "Ek geloop skool toe.", "Ek het geloop skool toe.", "Ek loop skool toe het."], correct: 0, why: "Korrekte struktuur: Ek het skool toe geloop. Die werkwoord met GE- gaan ALTYD aan die einde." },
+    { q: "Wat is die verlede tyd van 'is'?", opts: ["het is", "gewees", "was", "ge-is"], correct: 2, why: "'Is' is onreëlmatig — die verlede tyd is 'was', nie 'het ge-is' nie. Voorbeeld: Ek was gister siek." },
+    { q: "Wat is die verlede tyd van 'kan'?", opts: ["het gekan", "kon", "het kan", "kant"], correct: 1, why: "'Kan' is onreëlmatig — die verlede tyd is 'kon'. Sy kon nie kom nie." },
+    { q: "Watter sin is KORREK in die verlede tyd?", opts: ["Bongi gesing 'n lied.", "Bongi het 'n lied sing.", "Bongi het 'n lied gesing.", "Bongi sing 'n lied gehet."], correct: 2, why: "Reël: HET + (objek) + werkwoord-met-GE-aan-einde. 'Bongi het 'n lied gesing.' Sing word 'gesing' in die verlede." }
+  ],
+  5: [
+    { q: "Wat is die toekomende tyd van: 'Ek loop'?", opts: ["Ek het geloop.", "Ek sal loop.", "Ek loop sal.", "Ek geloop sal."], correct: 1, why: "Toekomende tyd = SAL + werkwoord. Sal kom direk na die onderwerp, en die werkwoord skuif na die einde." },
+    { q: "Skakel oor na toekomende tyd: 'Sy eet 'n appel.'", opts: ["Sy het 'n appel geëet.", "Sy sal 'n appel eet.", "Sy eet sal 'n appel.", "Sy gaan 'n appel eet."], correct: 1, why: "Korrekte vorm: 'Sy sal 'n appel eet.' Sal kom na 'sy', en die werkwoord 'eet' skuif na die einde van die sin." },
+    { q: "Watter sin is in die toekomende tyd?", opts: ["Ek skryf 'n brief.", "Ek het 'n brief geskryf.", "Ek sal 'n brief skryf.", "Ek was 'n brief skryf."], correct: 2, why: "Toekomende tyd wys op iets in die toekoms. 'Ek sal 'n brief skryf' = I will write a letter. Die ander is teenwoordig of verlede." },
+    { q: "Watter een is die KORREKTE volgorde vir die toekomende tyd?", opts: ["Onderwerp + werkwoord + sal", "Sal + werkwoord + onderwerp", "Onderwerp + sal + objek + werkwoord", "Werkwoord + sal + onderwerp"], correct: 2, why: "Korrekte volgorde: onderwerp + sal + (ander woorde) + werkwoord-aan-die-einde. Bv. Sy + sal + sokker + speel." }
+  ],
+  6: [
+    { q: "Watter woord is 'n bywoord in: 'Sy loop vinnig huis toe.'?", opts: ["Sy", "loop", "vinnig", "huis"], correct: 2, why: "'Vinnig' beskryf die werkwoord 'loop' — dit vertel HOE sy loop. Dit is 'n bywoord van wyse." },
+    { q: "Watter een is 'n bywoord van TYD?", opts: ["hard", "gister", "daar", "vinnig"], correct: 1, why: "'Gister' sê WANNEER iets gebeur — dit is 'n bywoord van tyd. 'Hard' en 'vinnig' is bywoorde van wyse (hoe). 'Daar' is 'n bywoord van plek." },
+    { q: "Watter een is 'n bywoord van PLEK?", opts: ["altyd", "stadig", "hier", "nooit"], correct: 2, why: "'Hier' sê WAAR iets gebeur — bywoord van plek. 'Altyd' en 'nooit' is van tyd; 'stadig' is van wyse." },
+    { q: "Watter VRAAG moet ek vra om 'n bywoord van WYSE te vind?", opts: ["Waar?", "Wanneer?", "Hoe?", "Wie?"], correct: 2, why: "Bywoord van wyse antwoord die vraag HOE? Hoe loop sy? Vinnig. Hoe sing hy? Mooi. Hoe lag die kinders? Hardop." },
+    { q: "Watter een is GEEN bywoord nie?", opts: ["môre", "tafel", "nou", "hier"], correct: 1, why: "'Tafel' is 'n selfstandige naamwoord (ding), nie 'n bywoord nie. Môre = tyd; nou = tyd; hier = plek." }
+  ],
+  7: [
+    { q: "Wat is die vergrotende trap van 'groot'?", opts: ["grootste", "groter", "groot-er", "meer groot"], correct: 1, why: "Reël 1: Voeg -er by die woord. Groot → groter → grootste. Moenie 'meer' EN '-er' saam gebruik nie." },
+    { q: "Wat is die oortreffende trap van 'goed'?", opts: ["gooder", "goeder", "beste", "beter"], correct: 2, why: "Goed is onreëlmatig: goed → beter → beste. Moet net memoriseer." },
+    { q: "Watter sin gebruik die vergrotende trap KORREK?", opts: ["Sipho is die groter as Bongi.", "Sipho is groter as Bongi.", "Sipho is meer groter as Bongi.", "Sipho is grootste as Bongi."], correct: 1, why: "Korrek: 'Sipho is groter as Bongi.' Vergrotende trap gebruik 'as' om twee dinge te vergelyk. Moenie 'die' of 'meer' byvoeg nie." },
+    { q: "Wat is die oortreffende trap van 'jonk'?", opts: ["jonker", "jonkste", "jongste", "die meer jonk"], correct: 2, why: "Jonk → jonger → jongste. 'Jonk' kry 'n 'g' in die vergrotende en oortreffende trap." },
+    { q: "Watter sin is REG?", opts: ["Sy is die mooiste in die klas.", "Sy is mooiste in die klas.", "Sy is meer mooi as in die klas.", "Sy is die mooier in die klas."], correct: 0, why: "Oortreffende trap kry 'die' voor dit. 'Sy is DIE mooiste in die klas.' Vergrotende kry 'as'. Moet altyd 'die' gebruik by oortreffend." }
+  ],
+  8: [
+    { q: "Wat is die meervoud van 'boek'?", opts: ["boeks", "boeke", "boekes", "boek"], correct: 1, why: "Die meeste woorde kry -e in die meervoud. Boek → boeke. Dieselfde geld vir hond → honde, maand → maande." },
+    { q: "Wat is die meervoud van 'kind'?", opts: ["kinde", "kindes", "kinders", "kindere"], correct: 2, why: "'Kind' is onreëlmatig — die meervoud is 'kinders'. Dit moet net memoriseer word." },
+    { q: "Wat is die verkleinwoord van 'kat'?", opts: ["katte", "katjie", "kattie", "katkie"], correct: 1, why: "Na konsonante (behalwe d, k, m, ng, nk) gebruik ons -jie. Kat → katjie." },
+    { q: "Wat is die verkleinwoord van 'boom'?", opts: ["boompie", "boomjie", "boomtjie", "boomkie"], correct: 0, why: "Na 'm' (na 'n vokaal) gebruik ons -pie. Boom → boompie. Vergelyk: lam → lammetjie." },
+    { q: "Wat is die meervoud van 'bed'?", opts: ["bede", "bedde", "beds", "bed"], correct: 1, why: "Woorde wat op -d of bepaalde konsonante eindig verdubbel die laaste letter en voeg -e by. Bed → bedde. So ook: trap → trappe, hek → hekke." }
+  ],
+  9: [
+    { q: "Watter woord is 'n SINONIEM vir 'bly'?", opts: ["hartseer", "gelukkig", "kwaad", "moeg"], correct: 1, why: "Sinonieme het dieselfde betekenis. Bly = gelukkig, vrolik, opgewonde. Hartseer en kwaad is teenoorgesteld (antonieme)." },
+    { q: "Watter woord is 'n ANTONIEM van 'warm'?", opts: ["heet", "lou", "koud", "geweldig"], correct: 2, why: "Antonieme is teenoorgestelde. Die teenoorgestelde van warm is koud. Heet en lou is sinonieme of soortgelyke betekenisse." },
+    { q: "Watter is die antoniem van 'gelukkig'?", opts: ["bly", "opgewonde", "ongelukkig", "vrolik"], correct: 2, why: "Voeg die voorvoegsel 'on-' by om die antoniem te maak: gelukkig → ongelukkig. Die ander is sinonieme van gelukkig." },
+    { q: "Watter is 'n sinoniem vir 'vinnig'?", opts: ["stadig", "rats", "stil", "moeg"], correct: 1, why: "Sinonieme vir vinnig: rats, flink, snel. Stadig is die antoniem (teenoorgestelde)." }
+  ],
+  10: [
+    { q: "Watter is 'n HOMONIEM (dieselfde woord, twee betekenisse)?", opts: ["bank (sit-meubel / geld-plek)", "my en mei", "bly en gelukkig", "warm en koud"], correct: 0, why: "'Bank' is 'n homoniem — dieselfde spelling en klank, maar twee verskillende betekenisse (om op te sit, of waar jy jou geld bewaar)." },
+    { q: "Watter pare woorde is HOMOFONE (dieselfde klank, anders gespel)?", opts: ["bank en bank", "hond en honde", "my en Mei", "groot en groot"], correct: 2, why: "'My' (mine) en 'Mei' (die maand) klink dieselfde maar word verskillend gespel — klassieke homofone." },
+    { q: "In 'Die kop van die seun was seer' EN 'Ek wil 'n koppie tee hê', wat is 'kop'?", opts: ["'n Sinoniem", "'n Antoniem", "'n Homoniem", "'n Voorvoegsel"], correct: 2, why: "'Kop' het twee betekenisse: deel van die liggaam, of 'n drinkbeker. Dit is 'n homoniem — dieselfde spelling, twee betekenisse." },
+    { q: "Watter woord het twee betekenisse (homoniem)?", opts: ["arm", "hond", "loop", "tafel"], correct: 0, why: "'Arm' kan beteken: liggaamsdeel OF 'nie ryk nie' (poor). Twee verskillende betekenisse, dieselfde spelling — homoniem." }
+  ],
+  11: [
+    { q: "Wat is die korrekte negatiewe vorm van 'Sy is bly'?", opts: ["Sy nie is bly.", "Sy is nie bly.", "Sy is nie bly nie.", "Sy is bly nie."], correct: 2, why: "Die nie … nie reël: een 'nie' na die werkwoord, en EEN 'nie' aan die einde van die sin. 'Sy is nie bly nie.'" },
+    { q: "Hoe maak jy 'Hulle hou van sokker' negatief?", opts: ["Hulle nie hou van sokker.", "Hulle hou nie sokker nie.", "Hulle hou nie van sokker nie.", "Hulle hou van sokker nie."], correct: 2, why: "Korrek: 'Hulle hou nie van sokker nie.' Twee 'nie's — een ná 'hou', een aan die einde van die sin." },
+    { q: "Watter sin is KORREK?", opts: ["Ek het geen geld.", "Ek het geen geld nie.", "Ek nie het geen geld.", "Ek het nie geen geld."], correct: 1, why: "Met 'geen' het jy nog steeds 'n 'nie' aan die einde nodig. 'Ek het geen geld nie.' Dieselfde geld vir niemand, nooit, niks." },
+    { q: "Hoe sê jy 'I never play soccer' in Afrikaans?", opts: ["Ek nooit speel sokker.", "Ek speel nooit sokker.", "Ek speel nooit sokker nie.", "Ek speel sokker nooit."], correct: 2, why: "'Nooit' werk soos die nie … nie reël: 'Ek speel nooit sokker nie.' Die 'nie' aan die einde is altyd nodig." },
+    { q: "Wat is die negatiewe vorm van 'Die hond blaf'?", opts: ["Die hond blaf nie.", "Die hond nie blaf.", "Die hond blaf nie nie.", "Die nie hond blaf."], correct: 0, why: "Vir baie kort sinne, kan ons soms net EEN 'nie' aan die einde gebruik. 'Die hond blaf nie.' is OK. Maar 'Die hond blaf nie hard nie' (twee nie's) sou ook reg wees by 'n langer sin." }
+  ],
+  12: [
+    { q: "Watter sin is in DIREKTE rede?", opts: ["Sipho sê hy is moeg.", "Sipho sê dat hy moeg is.", "Sipho sê, \"Ek is moeg.\"", "Sipho was moeg gewees."], correct: 2, why: "Direkte rede gebruik die PRESIESE woorde, binne aanhalingstekens (\"…\"). Sipho sê, \"Ek is moeg.\"" },
+    { q: "Skakel om na indirekte rede: Bongi sê, \"Ek gaan winkel toe.\"", opts: ["Bongi sê dat sy winkel toe gaan.", "Bongi sê dat ek winkel toe gaan.", "Bongi sê sy gaan winkel toe.", "Bongi sê, \"Sy gaan winkel toe.\""], correct: 0, why: "Reëls: verwyder aanhalingstekens, voeg 'dat' by, verander 'Ek' na 'sy' (Bongi is die spreker). 'Bongi sê dat sy winkel toe gaan.'" },
+    { q: "Wat gebeur met die werkwoord-tyd wanneer ons direk na indirek skakel?", opts: ["Bly dieselfde", "Skuif vorentoe na toekomend", "Skuif terug na verlede", "Verdwyn"], correct: 2, why: "Werkwoord-tyd skuif EEN STAP TERUG na verlede tyd. 'Is' word 'was'. 'Sal' word 'sou'. 'Kan' word 'kon'." },
+    { q: "Skakel om na indirekte rede: Lerato sê, \"Ek is vandag bly.\"", opts: ["Lerato sê dat sy vandag bly is.", "Lerato sê dat sy daardie dag bly was.", "Lerato sê dat ek vandag bly is.", "Lerato sê, \"Sy is daardie dag bly.\""], correct: 1, why: "Vier veranderings: aanhalingstekens weg, voeg 'dat' by, 'Ek' → 'sy', 'is' → 'was', 'vandag' → 'daardie dag'. Volledige antwoord: 'Lerato sê dat sy daardie dag bly was.'" }
+  ],
+  13: [
+    { q: "Wat beteken 'in jou eie woorde' in 'n begripvraag?", opts: ["Kopieer presies uit die teks", "Herfraseer — sê dit anders maar behou die betekenis", "Skryf wat jy wil", "Gebruik net kort woorde"], correct: 1, why: "'In jou eie woorde' beteken HERFRASEER: skryf die antwoord oor met VERSKILLENDE woorde maar dieselfde betekenis. Moenie uit die teks kopieer nie." },
+    { q: "'n Vraag is 3 punte werd. Wat sê dit vir jou oor jou antwoord?", opts: ["Skryf een woord", "Skryf 'n enkele sin", "Skryf waarskynlik 3 punte of 'n langer verduideliking", "Skryf 3 bladsye"], correct: 2, why: "Punte vertel jou hoeveel om te skryf. 3 punte beteken gewoonlik 3 dinge, of 'n voller antwoord met verduideliking. 1 punt = een ding." },
+    { q: "Wat moet jy NIE in 'n opsomming insluit nie?", opts: ["Hoof-idees", "Belangrike feite", "Voorbeelde en herhaalde details", "Die onderwerp"], correct: 2, why: "'n Opsomming hou hoof-idees en kernfeite. Dit LOS UIT voorbeelde, beskrywings, aanhalings, en herhalings — om dit korter te maak." },
+    { q: "Wat moet jy ALTYD aan die einde van 'n opsomming skryf?", opts: ["Jou naam", "Die datum", "Die woordetelling", "'n Handtekening"], correct: 2, why: "Skryf altyd die woordetelling aan die einde (bv. 'Woordetelling: 58 woorde'). Dit dra dikwels 'n punt en wys vir die merker jy het binne die limiet gebly." },
+    { q: "Wat is die beste eerste stap as jy 'n begripvraag aanpak?", opts: ["Lees die stuk een keer deur sonder om te stop", "Begin dadelik skryf", "Lees net die vrae", "Gee jou eerste antwoord"], correct: 0, why: "Lees die stuk EERS deur om die algemene idee te kry. Dan lees jy die vrae. Dan lees jy weer en onderstreep die relevante dele." }
+  ],
+  14: [
+    { q: "Waar moet jou adres in 'n informele brief geskryf word?", opts: ["Bo links", "Bo regs", "Onder links", "Onder regs"], correct: 1, why: "Jou adres gaan altyd in die boonste REGTERHOEK van 'n informele brief, met die datum reg daaronder." },
+    { q: "Watter een is 'n korrekte aanhef vir 'n informele brief?", opts: ["Geagte Meneer/Mevrou,", "Liewe Tannie Lerato,", "Aan wie dit mag aangaan,", "Hallo Meneer,"], correct: 1, why: "Informele briewe is aan mense wat jy KEN. Gebruik hul voornaam of verhouding (Tannie, Oom, Ouma). 'Geagte Meneer/Mevrou' is formeel." },
+    { q: "Watter afsluiting pas by 'n informele brief?", opts: ["Die uwe", "Hoogagtend", "Baie liefde,", "Vriendelike groete"], correct: 2, why: "Informele briewe eindig warm: 'Liefde,' 'Baie liefde,' of 'Van'. Die ander is formele afsluitings." },
+    { q: "Hoe moet jy jou naam onderaan 'n informele brief teken?", opts: ["Volle naam en van", "Net jou voornaam", "Slegs voorletters", "Jou bynaam tussen aanhalingstekens"], correct: 1, why: "Net jou voornaam. Die persoon ken jou — hulle het nie jou van nodig nie. (Formele briewe het wel volle naam nodig.)" }
+  ]
+};
+
+let totalScore = 0;
+let totalQuestions = 0;
+
+document.querySelectorAll('.quiz').forEach(quizDiv => {
+  const id = quizDiv.dataset.quiz;
+  const data = quizzes[id];
+  if (!data) return;
+  totalQuestions += data.length;
+  const scoreEl = quizDiv.querySelector('.score');
+  let quizScore = 0;
+
+  data.forEach((q, i) => {
+    const qDiv = document.createElement('div');
+    qDiv.className = 'question';
+    qDiv.innerHTML = `<div class="q-text">${i+1}. ${q.q}</div>`;
+    const opts = document.createElement('div');
+    opts.className = 'options';
+    q.opts.forEach((opt, j) => {
+      const btn = document.createElement('button');
+      btn.className = 'option';
+      btn.textContent = `${String.fromCharCode(65+j)}. ${opt}`;
+      btn.onclick = () => {
+        if (btn.disabled) return;
+        opts.querySelectorAll('.option').forEach(o => o.disabled = true);
+        const isCorrect = j === q.correct;
+        if (isCorrect) {
+          btn.classList.add('correct');
+          quizScore++;
+          totalScore++;
+        } else {
+          btn.classList.add('incorrect');
+          opts.querySelectorAll('.option')[q.correct].classList.add('correct');
+        }
+        scoreEl.textContent = `${quizScore} / ${data.length}`;
+        const fb = document.createElement('div');
+        fb.className = `feedback show ${isCorrect ? 'right' : 'wrong'}`;
+        fb.innerHTML = `<strong>${isCorrect ? '✓ Korrek!' : '✗ Nie heeltemal nie.'}</strong>${q.why}`;
+        qDiv.appendChild(fb);
+        updateTotal();
+      };
+      opts.appendChild(btn);
+    });
+    qDiv.appendChild(opts);
+    quizDiv.appendChild(qDiv);
+  });
+});
+
+function updateTotal() {
+  document.getElementById('progress-pill').textContent = `${totalScore} / ${totalQuestions} korrek`;
+}
+updateTotal();
+</script>
+
+</body>
+</html>
